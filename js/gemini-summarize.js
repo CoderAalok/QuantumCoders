@@ -176,6 +176,13 @@
     outputDiv.style.border = 'none';
     outputDiv.textContent = 'Generating summary…';
 
+    var endpoint = getGeminiEndpoint();
+    if (!endpoint) {
+      showOutput('⚠ No API key set. Open the visitor chat widget and add your Gemini API key first.', true);
+      btn.disabled = false;
+      return;
+    }
+
     var prompt = buildPrompt(patientId);
 
     var reqBody = JSON.stringify({
@@ -184,7 +191,7 @@
       ]
     });
 
-    fetch(getGeminiEndpoint(), {
+    fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: reqBody
